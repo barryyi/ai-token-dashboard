@@ -503,17 +503,17 @@ function Heatmap({ rows, dates, loading = false, error = null }) {
               className="heatmap-grid"
               aria-busy={loading}
               style={{
-                gridTemplateColumns: '48px repeat(24, minmax(16px, 1fr))',
-                gridTemplateRows: `20px repeat(${showDates.length}, 16px) 32px`
+                gridTemplateColumns: `40px repeat(${showDates.length}, minmax(16px, 1fr)) 64px`,
+                gridTemplateRows: '20px repeat(24, 16px)'
               }}>
               <div/>
               {HOURS_LABELS.map((h, i) => (
-                <div key={`h-${i}`} className="heat-col-label" style={{gridRow: 1, gridColumn: i + 2}}>{h}</div>
+                <div key={`h-${i}`} className="heat-row-label" style={{gridRow: i + 2, gridColumn: 1}}>{h}</div>
               ))}
 
               {showDates.map((d, di) => (
                 <Fragment key={d}>
-                  <div className="heat-row-label" style={{gridRow: di + 2, gridColumn: 1}}>
+                  <div className="heat-col-label" style={{gridRow: 1, gridColumn: di + 2, whiteSpace: 'nowrap', overflow: 'visible'}}>
                     {di % 3 === 0 || di === showDates.length - 1 ? d.slice(5) : ''}
                   </div>
                   {showMatrix[di].map((cell, hi) => {
@@ -527,7 +527,7 @@ function Heatmap({ rows, dates, loading = false, error = null }) {
                         key={`${di}-${hi}`}
                         type="button"
                         className={`heat-cell heat-level-${heatLevel(cell.tokens)}`}
-                        style={{gridRow: di + 2, gridColumn: hi + 2}}
+                        style={{gridRow: hi + 2, gridColumn: di + 2}}
                         aria-label={label}
                         aria-describedby={activeCell?.date === d && activeCell?.hour === hi ? 'heatmap-cell-tip' : undefined}
                         data-date={d}
@@ -539,7 +539,8 @@ function Heatmap({ rows, dates, loading = false, error = null }) {
                         onClick={event => showTooltip(event, d, hi, cell)}
                         onKeyDown={event => {
                           if (event.key === 'Escape') { setActiveCell(null); return; }
-                          const move = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-24,ArrowDown:24}[event.key];
+                          // DOM order is date-major: one date step = 24 cells, one hour step = 1 cell.
+                          const move = {ArrowUp:-1,ArrowDown:1,ArrowLeft:-24,ArrowRight:24}[event.key];
                           if (!move) return;
                           event.preventDefault();
                           const cells = gridRef.current.querySelectorAll('button.heat-cell');
@@ -552,14 +553,14 @@ function Heatmap({ rows, dates, loading = false, error = null }) {
                 </Fragment>
               ))}
 
-              <div className="heat-row-label" style={{gridRow: showDates.length + 3, gridColumn: 1}}>時段</div>
+              <div className="heat-col-label" style={{gridRow: 1, gridColumn: showDates.length + 2}}>時段</div>
               {hourTotals.map((v, hi) => (
                 <div
                   key={`hb-${hi}`}
-                  className="heat-hour-bar"
-                  style={{gridRow: showDates.length + 3, gridColumn: hi + 2}}
+                  className="heat-hour-bar heat-hour-bar-h"
+                  style={{gridRow: hi + 2, gridColumn: showDates.length + 2}}
                   title={`${String(hi).padStart(2, '0')}:00 · ${U.compactCN(v)} tokens`}>
-                  <div style={{height: v ? `${Math.max(8, (v / hourMax) * 100)}%` : 0}}/>
+                  <div style={{width: v ? `${Math.max(8, (v / hourMax) * 100)}%` : 0}}/>
                 </div>
               ))}
 
