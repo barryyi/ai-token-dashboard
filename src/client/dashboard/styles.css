@@ -1469,7 +1469,9 @@ button, input, select { font-family: inherit; color: inherit; }
 .heatmap-panel .heatmap-main { display: flex; flex-direction: column; align-items: stretch; }
 .heatmap-window { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 14px; font-size: 11px; color: var(--muted); }
 .heatmap-panel .heatmap-scroll { margin-top: 0; padding: 8px 4px 12px; }
-.heatmap-panel .heatmap-grid { min-width: 552px; gap: 4px; }
+.heatmap-panel .heatmap-grid { min-width: 720px; gap: 4px; }
+.heatmap-panel .heat-hour-bar-h { align-self: stretch; height: 100%; width: 100%; align-items: center; justify-content: flex-start; }
+.heatmap-panel .heat-hour-bar.heat-hour-bar-h > div { height: 70%; min-width: 0; border-radius: 0 4px 4px 0; }
 .heatmap-panel .heat-cell { border-color: transparent; border-radius: 4px; transition: border-color 100ms ease; }
 .heatmap-panel .heat-cell:hover, .heatmap-panel .heat-cell:focus-visible { transform: none; border-color: var(--text); box-shadow: 0 0 0 1px var(--surface); }
 .heatmap-help { font-size: 10px; color: var(--muted); margin: 10px 0 0; }
