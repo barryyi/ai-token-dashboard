@@ -485,7 +485,7 @@ function Heatmap({ rows, dates, loading = false, error = null }) {
           </p>
         </div>
         <span className="heat-scale">
-          安静
+          安靜
           <span className="heat-scale-cells" aria-hidden="true">
             {Array.from({length: 5}, (_, level) => (
               <span key={level} className={`heat-cell heat-level-${level}`}/>
